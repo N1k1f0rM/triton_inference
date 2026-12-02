@@ -1,0 +1,8 @@
+# <поле>, <тип>, <описание>
+DCGM_FI_DEV_GPU_UTIL, gauge, GPU utilization (in %).
+DCGM_FI_DEV_MEM_COPY_UTIL, gauge, Memory copy utilization (in %).
+DCGM_FI_DEV_GPU_TEMP, gauge, GPU temperature (C).
+DCGM_FI_DEV_POWER_USAGE, gauge, Power draw (W).
+DCGM_FI_DEV_FB_USED, gauge, Framebuffer used (MiB).
+DCGM_FI_DEV_FB_FREE, gauge, Framebuffer free (MiB).
+DCGM_FI_DEV_XID_ERRORS, gauge, Last XID error.

@@ -1,0 +1,8 @@
+name: "qwen2.5-1.5b"
+backend: "vllm"
+max_batch_size: 0
+
+parameters: {
+  key: "REPORT_CUSTOM_METRICS"
+  value: { string_value: "true" }
+}
