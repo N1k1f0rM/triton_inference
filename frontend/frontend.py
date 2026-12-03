@@ -13,6 +13,7 @@ BACKEND_URL = os.getenv("BACKEND_URL", "http://app:8081")
 VISION_ENDPOINT = f"{BACKEND_URL}/v2/models/mobilenet-v3-large/vision"
 CHAT_ENDPOINT = f"{BACKEND_URL}/v2/models/qwen2.5-1.5b/chat"
 LOGIN_ENDPOINT = f"{BACKEND_URL}/auth/login"
+REGISTER_ENDPOINT = f"{BACKEND_URL}/auth/register"
 
 
 if "access_token" not in st.session_state:
@@ -43,8 +44,47 @@ def login_form():
                 st.error(f"Ошибка сети: {e}")
 
 
+def register_form():
+    st.subheader("Регистрация")
+    with st.form("register_form"):
+        email = st.text_input("Email")
+        password = st.text_input("Пароль", type="password")
+        submitted = st.form_submit_button("Создать аккаунт")
+
+        if not submitted:
+            return
+
+        try:
+            created = httpx.post(
+                REGISTER_ENDPOINT,
+                json={"email": email, "password": password},
+                timeout=30,
+            )
+            if created.status_code == 400:
+                st.error("Такой email уже зарегистрирован. Войдите.")
+                return
+            created.raise_for_status()
+
+            logged_in = httpx.post(
+                LOGIN_ENDPOINT,
+                data={"username": email, "password": password},
+                timeout=30,
+            )
+            logged_in.raise_for_status()
+            st.session_state.access_token = logged_in.json()["access_token"]
+            st.rerun()
+        except httpx.HTTPStatusError as e:
+            st.error(f"Не удалось зарегистрироваться: {e.response.status_code}")
+        except httpx.RequestError as e:
+            st.error(f"Ошибка сети: {e}")
+
+
 if not st.session_state.access_token:
-    login_form()
+    login_tab, register_tab = st.tabs(["Вход", "Регистрация"])
+    with login_tab:
+        login_form()
+    with register_tab:
+        register_form()
     st.stop()
 
 with st.sidebar:

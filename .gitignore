@@ -39,5 +39,4 @@ model_repository/**/1
 
 
 test/test_data/imgs/i.png
-
-nginx/
+docker-compose.dev.yml
