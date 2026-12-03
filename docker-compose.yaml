@@ -87,8 +87,6 @@ services:
     build: 
       context: .
       dockerfile: frontend/Dockerfile
-    ports:
-      - "8501:8501"
     environment:
       - BACKEND_URL=${BACKEND_URL}
     depends_on:
@@ -154,6 +152,15 @@ services:
     volumes:
       - ./observability/dcgm/counters.csv:/etc/dcgm-exporter/dcgm-counters.csv:ro
     restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      - streamlit
 
 
 volumes:

@@ -29,11 +29,15 @@ htmlcov/
 hf_cache/
 .cache/
 
-test/
-
 TODO.txt
 
 data/
 
 model_repository/**/1
 !model_repository/config.pbtxt
+
+
+
+test/test_data/imgs/i.png
+
+nginx/
